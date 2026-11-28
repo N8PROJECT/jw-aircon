@@ -17,8 +17,8 @@ function Logo({ showName = false }: { showName?: boolean }) {
   </a>;
 }
 
-function Photo({ name, alt, sizes, preload = false }: { name: string; alt: string; sizes: string; preload?: boolean }) {
-  return <Image src={`/images/${name}.png`} alt={alt} fill sizes={sizes} preload={preload} />;
+function Photo({ name, alt, sizes }: { name: string; alt: string; sizes: string }) {
+  return <Image src={`/images/${name}.png`} alt={alt} fill sizes={sizes} />;
 }
 
 export default function HomePage() {
@@ -48,7 +48,9 @@ export default function HomePage() {
           </div>
         </Reveal>
         <Reveal className="hero-frame">
-          <div className="hero-photo"><Photo name="about-left" alt="Technician servicing a wall-mounted air conditioner" sizes="calc(100vw - 2 * clamp(20px, 4vw, 64px))" preload /></div>
+          <div className="hero-photo">
+            <Image src="/images/singapore-skyline.webp" alt="Singapore skyline at dusk with Marina Bay Sands and the Singapore Flyer" fill sizes="calc(100vw - 2 * clamp(20px, 4vw, 64px))" preload />
+          </div>
           <div className="hero-tags"><span>Choa Chu Kang</span><span>Open daily</span><span>Urgent leak help</span></div>
           <div className="experience">
             <strong>{company.experience}</strong> years in business
